@@ -1,73 +1,124 @@
-# Welcome to your Lovable project
+# AI DSA Topic Explainer & Code Generator
 
-## Project info
+## Project Info
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+This repository contains a full-stack web application designed to help students learn **Data Structures and Algorithms (DSA)** and prepare for technical interviews using AI-assisted explanations and code generation.
 
-## How can I edit this code?
+The application provides an interactive learning experience where users can explore DSA topics, understand concepts step by step, and generate optimized code in multiple programming languages.
 
-There are several ways of editing your application.
+---
 
-**Use Lovable**
+## How Can I Edit This Code?
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+You can edit and maintain this project using any of the following methods.
 
-Changes made via Lovable will be committed automatically to this repo.
+### 1. Use the Online Project Editor
 
-**Use your preferred IDE**
+You can open the project in the online editor where changes are automatically saved and synced with the repository.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+* Open the project dashboard
+* Start prompting or editing files
+* Changes are committed automatically
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+---
 
-Follow these steps:
+### 2. Use Your Preferred IDE (Local Development)
+
+If you prefer working locally, follow the steps below.
+
+#### Prerequisites
+
+* Node.js (recommended via nvm)
+* npm
+* Git
+
+#### Steps
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
+# Step 1: Clone the repository
 git clone <YOUR_GIT_URL>
 
-# Step 2: Navigate to the project directory.
+# Step 2: Navigate to the project directory
 cd <YOUR_PROJECT_NAME>
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Step 3: Install dependencies
+npm install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Step 4: Start the development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The app will start with hot reloading and an instant preview in your browser.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+---
 
-**Use GitHub Codespaces**
+### 3. Edit Files Directly on GitHub
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+You can make quick edits directly in GitHub without cloning the repository:
 
-## What technologies are used for this project?
+* Open the file you want to edit
+* Click the **Edit (✏️)** button
+* Commit the changes
 
-This project is built with:
+---
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### 4. Use GitHub Codespaces
 
-## How can I deploy this project?
+To work in a cloud-based development environment:
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+* Open the repository on GitHub
+* Click **Code → Codespaces → New codespace**
+* Edit files directly in the browser
+* Commit and push your changes
 
-## Can I connect a custom domain to my Lovable project?
+---
 
-Yes, you can!
+## Technologies Used
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+This project is built using modern frontend tools and libraries:
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+* **Vite** – Fast build tool and dev server
+* **TypeScript** – Type-safe JavaScript
+* **React** – Component-based UI library
+* **shadcn/ui** – Reusable UI components
+* **Tailwind CSS** – Utility-first CSS framework
+
+---
+
+## Features
+
+* 📘 DSA topic-wise explanations
+* 🧠 AI-generated intuitive explanations
+* 💻 Code generation in multiple languages
+* 🎯 Interview-focused learning
+* ⚡ Fast and responsive UI
+
+---
+
+## Deployment
+
+You can deploy this project directly from the project dashboard using the **Publish / Share** option.
+
+The deployed app will be accessible via a public URL.
+
+---
+
+## Custom Domain Setup
+
+You can connect your own custom domain from the project settings:
+
+* Go to **Project Settings → Domains**
+* Click **Connect Domain**
+* Follow the domain configuration steps
+
+---
+
+## License
+
+This project is intended for educational and learning purposes.
+
+---
+
+## Author
+
+Developed by a Full-Stack Developer & AI Enthusiast with a focus on student learning and interview preparation.
