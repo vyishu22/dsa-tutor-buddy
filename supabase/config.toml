@@ -1,0 +1,4 @@
+project_id = "hgrjjssjrfgaqfgwjrud"
+
+[functions.generate-dsa]
+verify_jwt = false
