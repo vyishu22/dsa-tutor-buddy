@@ -7,11 +7,13 @@ import { GenerateButton } from "@/components/GenerateButton";
 import { ContentDisplay } from "@/components/ContentDisplay";
 import { LoadingState } from "@/components/LoadingState";
 import { useGenerateDSA } from "@/hooks/useGenerateDSA";
+import { useAuth } from "@/context/AuthContext";
 import type { DSATopic, ProgrammingLanguage } from "@/lib/topics";
 
 const Index = () => {
   const [selectedTopic, setSelectedTopic] = useState<DSATopic | null>(null);
   const [selectedLanguage, setSelectedLanguage] = useState<ProgrammingLanguage | null>(null);
+  const { user, logout } = useAuth();
   const { isLoading, error, content, generate, reset } = useGenerateDSA();
 
   const handleGenerate = () => {
@@ -39,7 +41,7 @@ const Index = () => {
       </div>
 
       <div className="relative container max-w-6xl mx-auto px-4 py-8">
-        <Header />
+        <Header userName={user?.name} onLogout={logout} />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

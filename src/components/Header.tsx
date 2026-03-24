@@ -1,7 +1,13 @@
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-export function Header() {
+interface HeaderProps {
+  userName?: string;
+  onLogout?: () => void;
+}
+
+export function Header({ userName, onLogout }: HeaderProps) {
   return (
     <motion.header
       initial={{ opacity: 0, y: -20 }}
@@ -22,6 +28,14 @@ export function Header() {
         Master Data Structures & Algorithms with AI-powered explanations. 
         Perfect for technical interviews and competitive programming.
       </p>
+      {userName && onLogout && (
+        <div className="mt-6 flex items-center justify-center gap-4">
+          <span className="text-sm text-muted-foreground">Signed in as {userName}</span>
+          <Button variant="outline" size="sm" onClick={onLogout}>
+            Logout
+          </Button>
+        </div>
+      )}
     </motion.header>
   );
 }

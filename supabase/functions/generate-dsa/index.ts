@@ -5,6 +5,55 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+const getFallbackCode = (topic: string, language: string) => {
+  const isPython = language.toLowerCase() === "python";
+
+  if (isPython) {
+    return `def solve(input_data):\n    # Offline fallback for ${topic}\n    return input_data`;
+  }
+
+  return `function solve(inputData) {\n  // Offline fallback for ${topic}\n  return inputData;\n}`;
+};
+
+const buildFallbackPayload = (topic: string, language: string) => ({
+  conceptExplanation: {
+    what: `${topic} fallback content generated because LOVABLE_API_KEY is not configured on the Edge Function.`,
+    why: `${topic} is commonly used to evaluate reasoning and complexity trade-offs in interviews.`,
+    where: "Use this as a temporary study guide until cloud AI generation is configured.",
+  },
+  example: {
+    input: "Sample input relevant to the topic",
+    walkthrough: [
+      "Identify the core pattern behind the problem.",
+      "Choose a data structure to optimize operations.",
+      "Implement and verify with edge cases.",
+    ],
+  },
+  code: getFallbackCode(topic, language),
+  complexity: {
+    time: "O(n)",
+    space: "O(n)",
+    explanation: "Typical optimized interview approach with linear scan and auxiliary memory.",
+  },
+  interviewPrep: {
+    commonQuestions: [
+      `How do you optimize the brute-force approach for ${topic}?`,
+      "What edge cases should you test first?",
+      "How would constraints change your approach?",
+    ],
+    keyPoints: [
+      "Explain your intuition before coding.",
+      "State complexity clearly.",
+      "Call out edge cases early.",
+    ],
+    commonMistakes: [
+      "Skipping boundary checks.",
+      "Using incorrect data structure operations.",
+      "Not validating with small examples.",
+    ],
+  },
+});
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -21,8 +70,14 @@ serve(async (req) => {
     }
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) {
-      throw new Error("LOVABLE_API_KEY is not configured");
+    const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
+    const API_KEY = (OPENROUTER_API_KEY ?? LOVABLE_API_KEY ?? "").trim();
+    const OPENROUTER_MODEL = Deno.env.get("OPENROUTER_MODEL") || "openai/gpt-4o-mini";
+    if (!API_KEY) {
+      return new Response(
+        JSON.stringify(buildFallbackPayload(topic, language)),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
     }
 
     const systemPrompt = `You are an expert DSA instructor helping college students prepare for technical interviews. Your explanations are clear, beginner-friendly, and interview-oriented.
@@ -53,14 +108,16 @@ Always respond in the following JSON format (no markdown code blocks, just pure 
 
     const userPrompt = `Explain the DSA topic "${topic}" in a simple and interview-oriented way. Provide clean, correct, and executable ${language} code. Make sure the code is well-commented and follows best practices.`;
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        Authorization: `Bearer ${API_KEY}`,
         "Content-Type": "application/json",
+        "HTTP-Referer": "https://zjojyvmirjoqvfrekzod.supabase.co",
+        "X-Title": "DSA Tutor Buddy",
       },
       body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
+        model: OPENROUTER_MODEL,
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
@@ -86,7 +143,11 @@ Always respond in the following JSON format (no markdown code blocks, just pure 
       const errorText = await response.text();
       console.error("AI gateway error:", response.status, errorText);
       return new Response(
-        JSON.stringify({ error: "Failed to generate content. Please try again." }),
+        JSON.stringify({
+          error: "Failed to generate content. Please try again.",
+          upstreamStatus: response.status,
+          upstreamBody: errorText,
+        }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
